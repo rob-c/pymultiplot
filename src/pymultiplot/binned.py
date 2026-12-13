@@ -132,10 +132,10 @@ def _line(data: Binned, request: Request) -> list[Any]:
 def _labels(data: Binned, request: Request) -> list[Any]:
     if not request.chosen.has("TEXT"):
         return []
-    texts = tuple(number(float(value)) for value in data.values - _bottom(data))
-    return [
-        Labels(_centres(data), data.values, texts, request.chosen.angle, data.look.marker_color)
-    ]
+    values = tuple(float(value) for value in data.values - _bottom(data))
+    texts = tuple(number(value) for value in values)
+    angle, color = request.chosen.angle, data.look.marker_color
+    return [Labels(_centres(data), data.values, texts, angle, color, values)]
 
 
 def _when(word: str, make: Callable[[Binned, Request], list[Any]]) -> Any:

@@ -143,6 +143,8 @@ class Labels(NamedTuple):
     texts: tuple[str, ...]
     angle: float = 0.0
     color: str | None = "#000000"
+    #: What the texts say, for a canvas whose style writes its numbers in a format of its own.
+    values: tuple[float, ...] = ()
 
 
 class Mesh(NamedTuple):

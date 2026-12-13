@@ -10,6 +10,7 @@ from pyhist import Histogram
 
 import pymultiplot
 from pymultiplot import color, palette, picture, plot
+from pymultiplot.model import Labels
 
 
 def test_standalone_text_plot_and_picture_without_xrdroot(monkeypatch) -> None:
@@ -33,3 +34,12 @@ def test_standalone_text_plot_and_picture_without_xrdroot(monkeypatch) -> None:
     assert color("kRed+1").startswith("#")
     assert len(palette("bird")) > 0
     assert pymultiplot.__all__
+
+
+def test_the_numbers_text_writes_are_kept_for_a_canvas_with_a_format_of_its_own() -> None:
+    flat = Histogram.new("h", np.arange(3.0), np.array([0.25, 1234567.0]))
+    (labels,) = [one for one in picture(flat, option="TEXT").layers if isinstance(one, Labels)]
+    assert (labels.texts, labels.values) == (("0.25", "1.23457e+06"), (0.25, 1234567.0))
+    table = Histogram.new("t", (np.arange(3.0), np.arange(2.0)), np.array([[0.5], [0.0]]))
+    (labels,) = [one for one in picture(table, option="TEXT").layers if isinstance(one, Labels)]
+    assert (labels.texts, labels.values) == (("0.5",), (0.5,))  # an empty cell says nothing

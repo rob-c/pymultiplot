@@ -119,8 +119,11 @@ def _triangles(grid: Grid, request: Request) -> list[Any]:
 def _labels(grid: Grid, request: Request) -> list[Any]:
     xs, ys = np.meshgrid(_centres(grid.xedges), _centres(grid.yedges), indexing="ij")
     keep = grid.values != 0
-    texts = tuple(number(float(value)) for value in grid.values[keep])
-    return [Labels(xs[keep], ys[keep], texts, request.chosen.angle, grid.look.marker_color)]
+    values = tuple(float(value) for value in grid.values[keep])
+    texts = tuple(number(value) for value in values)
+    return [
+        Labels(xs[keep], ys[keep], texts, request.chosen.angle, grid.look.marker_color, values)
+    ]
 
 
 #: Each word and the layers it makes, in the order they are drawn.
