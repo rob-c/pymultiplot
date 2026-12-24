@@ -22,8 +22,8 @@ classifiers = [
 dependencies = [
     "numpy>=1.22",
     "pymaths @ git+https://github.com/rob-c/pymaths@v2.2.1",
-    "pyhist @ git+https://github.com/rob-c/pyhist@v2.2.0",
-    "pyfit @ git+https://github.com/rob-c/pyfit@v1.2.2",
+    "pyhist @ git+https://github.com/rob-c/pyhist@v2.2.1",
+    "pyfit @ git+https://github.com/rob-c/pyfit@v1.2.4",
 ]
 
 [project.optional-dependencies]
